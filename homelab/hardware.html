@@ -37,6 +37,10 @@
 <h3>Наш опыт</h3>
 <p>Мы использовали старый ноутбук Acer Extensa 2520G: - <strong>Процессор</strong>: Intel Core i5-6200U (2 ядра / 4 потока) - <strong>ОЗУ</strong>: 8 ГБ DDR3 - <strong>Диски</strong>: 240 ГБ SSD + 4 внешних HDD/SSD - <strong>Сеть</strong>: WiFi (потом добавили Ethernet)</p>
 <p>Работает отлично! Старое железо — не приговор.</p>
+<h3>Гибридная графика: Chrome через Nvidia PRIME</h3>
+<p>На ноутбуках с двумя видеокартами (Intel + Nvidia) браузер по умолчанию идёт через встроенную графику. Запуск через Nvidia:</p>
+<pre><code>__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia google-chrome-stable --ozone-platform=x11 --ignore-gpu-blocklist --disable-features=Vulkan</code></pre>
+<p>Короткий алиас: <code>nvchrome</code>. Проверить, что графика подхватилась — <code>chrome://gpu</code>.</p>
 <hr/>
 <p><em>Не нужно много денег для начала. Начни с того, что есть.</em></p>
 <footer>Цифровая Крепость — образовательный сайт о Linux и homelab. Все примеры проверены на реальном сервере.<div class="fortress-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 22 7 22 17 12 22 2 17 2 7"></polygon><polyline points="7 10 12 12 17 10"></polyline><polyline points="7 14 12 16 17 14"></polyline><line x1="12" y1="2" x2="12" y2="22" stroke-dasharray="2 2"></line></svg></div></footer>
