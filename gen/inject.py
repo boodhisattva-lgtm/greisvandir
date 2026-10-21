@@ -7,8 +7,10 @@
      wall CSS), подключения js/nav.js, виджет «Слова дня», ручную ссылку
      «← на главную» (её дублирует чип «Главная» в frow).
 
-Навигация (6 пунктов, тема «тёплая бумага»):
+Навигация (6 пунктов, тема «индустриальный брутализм»):
     Главная · Крепость · Homelab · Электрика · Обучение · Заметки
+
+Виджет «Слово дня» больше не вычищается — он часть страниц.
 
 Запуск из корня проекта:  python3 gen/inject.py
 """
@@ -18,12 +20,12 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FNAV_LINKS = [
-    ("home", "Главная", "{pf}index.html", "#0a5c52"),
-    ("fort", "Крепость", "{pf}getting-started/index.html", "#3d5c2c"),
-    ("lab", "Homelab", "{pf}homelab/index.html", "#0a5c52"),
-    ("elec", "Электрика", "{pf}electric/index.html", "#7a2f6b"),
-    ("study", "Обучение", "{pf}study/index.html", "#7d611b"),
-    ("notes", "Заметки", "{pf}articles/index.html", "#6b6659"),
+    ("home", "Главная", "{pf}index.html", "#f4f1e7"),
+    ("fort", "Крепость", "{pf}getting-started/index.html", "#a9c27a"),
+    ("lab", "Homelab", "{pf}homelab/index.html", "#6ec6d0"),
+    ("elec", "Электрика", "{pf}electric/index.html", "#ff6a3d"),
+    ("study", "Обучение", "{pf}study/index.html", "#e6bf55"),
+    ("notes", "Заметки", "{pf}articles/index.html", "#bdb6a6"),
 ]
 SECTION_KEYS = {
     "getting-started": "fort", "study": "study", "electric": "elec",
@@ -153,10 +155,6 @@ def main():
         if rel == "index.html":
             pass  # корневая витрина — без рамки, у неё своя тема
         else:
-            c = strip_wordday(path)
-            if c:
-                n_strip += 1
-            changed += c
             c = strip_redundant_back(path)
             if c:
                 n_strip += 1

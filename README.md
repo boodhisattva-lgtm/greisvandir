@@ -23,7 +23,7 @@
 /
 ├── index.html                 — Главная (hero, карточки, граф-навигация)
 ├── manifest.html              — Манифест проекта
-├── style.css                  — Единая тема «тёплая бумага» (e-ink)
+├── style.css                  — Единая тема «индустриальный брутализм»
 
 ├── sw.js / manifest.webmanifest / icon-192.png / icon-512.png — PWA/офлайн
 ├── getting-started/           — «Крепость»: ubuntu, первые шаги, флешка

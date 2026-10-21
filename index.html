@@ -7,168 +7,8 @@
 <meta name="description" content="Образовательный сайт о Linux, homelab и самостоятельном администрировании. Крепость, Homelab, Электрика, Обучение и Заметки. Работает офлайн и бесплатно, без трекеров.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f4f1e8">
-<style>
-:root{
-  --bg:#f4f1e8;
-  --panel:#fbf9f3;
-  --panel-2:#f7f4ec;
-  --line:#d8d3c2;
-  --line-2:#e6e1d2;
-  --text:#1c1c1a;
-  --dim:#6b6659;
-  --mute:#8c8677;
-  --accent:#0a5c52;
-  --mortar:#cfc9b6;
-  --brick-top:#fdfbf5;
-  --brick-bot:#ece7d6;
-  --brick-line:#b9b19a;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Georgia,"Iowan Old Style",Charter,"Liberation Serif",serif;
-  line-height:1.65;
-  font-size:17px;
-}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-.wrap{max-width:1240px;margin:0 auto;padding:20px 28px 60px}
-
-/* шапка */
-header.hero{
-  display:grid;
-  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
-  gap:36px;align-items:end;
-  margin:36px 0 0;
-}
-.brand{font-size:44px;font-weight:700;line-height:1.1;color:var(--accent);letter-spacing:.5px}
-.lede{margin:14px 0 0;max-width:620px;font-size:18px;color:var(--dim)}
-.stats{display:flex;flex-wrap:wrap;gap:22px;justify-content:flex-end;text-align:right}
-.stat b{display:block;font-size:26px;font-weight:700;color:var(--text);line-height:1.1}
-.stat span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
-@media (max-width:820px){
-  header.hero{grid-template-columns:1fr;gap:20px;align-items:start}
-  .stats{justify-content:flex-start;text-align:left;gap:20px 28px}
-  .brand{font-size:34px}
-}
-
-/* группы */
-.groups{margin:40px 0 0;display:flex;flex-direction:column;gap:26px}
-
-.group{
-  position:relative;
-  padding:22px 22px 20px 26px;
-  background:linear-gradient(180deg,var(--brick-top) 0%,var(--brick-bot) 100%);
-  border:1px solid var(--brick-line);
-  border-radius:4px;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.95),
-    inset 0 -3px 0 rgba(0,0,0,.06),
-    0 2px 0 rgba(0,0,0,.08),
-    0 2px 6px rgba(0,0,0,.05);
-}
-.group::before{
-  content:"";position:absolute;top:12px;bottom:12px;left:9px;width:4px;border-radius:2px;
-  background:var(--c,var(--accent));opacity:.85;
-}
-.group-head{
-  display:flex;align-items:baseline;gap:14px;
-  padding-bottom:12px;margin-bottom:14px;
-  border-bottom:1px dashed var(--brick-line);
-}
-.group-num{
-  font-size:12px;font-family:ui-monospace,"SF Mono",Consolas,monospace;
-  color:var(--dim);letter-spacing:.06em;text-transform:uppercase;flex-shrink:0;
-}
-.group-title{font-size:22px;font-weight:700;line-height:1.2;color:var(--text)}
-.group-title a{color:inherit}
-.group-title a:hover{color:var(--c,var(--accent));text-decoration:none}
-.group-count{
-  margin-left:auto;font-size:12px;color:var(--mute);
-  font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.group-desc{font-size:15px;color:var(--dim);margin-bottom:16px;line-height:1.55}
-
-/* сетка плиток */
-.tiles{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:10px;
-}
-
-.tile{
-  position:relative;
-  display:block;
-  padding:12px 14px 12px 16px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:3px;
-  color:var(--text);
-  font-size:15px;
-  line-height:1.4;
-  transition:transform .12s ease,border-color .12s ease,background .12s ease,box-shadow .12s ease;
-}
-.tile:hover{
-  text-decoration:none;color:var(--text);
-  border-color:var(--c,var(--accent));
-  background:#fffef9;
-  transform:translateY(-1px);
-  box-shadow:0 2px 6px rgba(0,0,0,.07);
-}
-.tile:focus-visible{
-  outline:none;
-  border-color:var(--c,var(--accent));
-  box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--c,var(--accent));
-}
-.tile .t-head{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
-.tile .t-name{font-weight:600;font-size:15px}
-.tile .t-tag{
-  margin-left:auto;font-size:11px;color:var(--mute);
-  font-family:ui-monospace,"SF Mono",Consolas,monospace;
-  letter-spacing:.04em;text-transform:uppercase;flex-shrink:0;
-}
-.tile .t-desc{font-size:13px;color:var(--dim);line-height:1.45}
-.tile .t-arw{
-  position:absolute;right:10px;bottom:8px;
-  color:var(--mute);font-style:normal;font-size:13px;
-  opacity:0;transform:translateX(-3px);
-  transition:opacity .12s ease,transform .12s ease,color .12s ease;
-}
-.tile:hover .t-arw,
-.tile:focus-visible .t-arw{opacity:1;transform:translateX(0);color:var(--c,var(--accent))}
-
-/* подвал */
-footer{
-  margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
-  color:var(--dim);font-size:13px;
-  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-}
-footer a{color:var(--dim)}
-
-@media (max-width:600px){
-  .wrap{padding:16px 16px 48px}
-  .group{padding:16px 14px 16px 20px}
-  .group-title{font-size:19px}
-  .tiles{grid-template-columns:1fr}
-  .brand{font-size:28px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none !important;animation:none !important}
-  html{scroll-behavior:auto}
-}
-
-/* ФАКТУРА: тёплая бумага (SVG-шум) */
-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='paper-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper-noise)'/%3E%3C/svg%3E")}
-/* ФАКТУРА: печать Крепости в футере */
-.fortress-seal{flex:1 1 100%;display:block;text-align:center;margin-top:12px}
-.fortress-seal svg{width:60px;height:60px;opacity:.22;color:var(--dim);mix-blend-mode:multiply}
-.fortress-seal:hover svg{opacity:.4}
-</style>
+<meta name="theme-color" content="#d9d5c9">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
@@ -182,7 +22,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     </div>
     <div class="stats">
       <div class="stat"><b>5</b><span>разделов</span></div>
-      <div class="stat"><b>50</b><span>материалов</span></div>
+      <div class="stat"><b>73</b><span>страницы</span></div>
       <div class="stat"><b>↻</b><span>обновляется</span></div>
     </div>
   </header>
@@ -190,7 +30,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <main class="groups">
 
     <!-- ==================== 01 КРЕПОСТЬ ==================== -->
-    <section class="group" id="getting-started" style="--c:#3d5c2c">
+    <section class="group" id="getting-started" style="--c:#4a5d3a">
       <div class="group-head">
         <span class="group-num">Раздел 01</span>
         <h2 class="group-title"><a href="getting-started/index.html">Крепость</a></h2>
@@ -198,22 +38,22 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       </div>
       <p class="group-desc">Зачем всё это и с чего начать: манифест, установка Ubuntu, первые шаги после установки.</p>
       <div class="tiles">
-        <a class="tile" href="getting-started/index.html" style="--c:#3d5c2c">
+        <a class="tile" href="getting-started/index.html" style="--c:#4a5d3a">
           <div class="t-head"><span class="t-name">Манифест</span><span class="t-tag">старт</span></div>
           <div class="t-desc">зачем цифровая крепость</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="getting-started/bootable-usb.html" style="--c:#3d5c2c">
+        <a class="tile" href="getting-started/bootable-usb.html" style="--c:#4a5d3a">
           <div class="t-head"><span class="t-name">Загрузочная флешка</span><span class="t-tag">шаг 1</span></div>
           <div class="t-desc">создание установочного носителя</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="getting-started/install-ubuntu.html" style="--c:#3d5c2c">
+        <a class="tile" href="getting-started/install-ubuntu.html" style="--c:#4a5d3a">
           <div class="t-head"><span class="t-name">Установка Ubuntu</span><span class="t-tag">шаг 2</span></div>
           <div class="t-desc">с нуля, с разметкой диска</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="getting-started/first-steps.html" style="--c:#3d5c2c">
+        <a class="tile" href="getting-started/first-steps.html" style="--c:#4a5d3a">
           <div class="t-head"><span class="t-name">Первые шаги</span><span class="t-tag">шаг 3</span></div>
           <div class="t-desc">что делать после установки</div>
           <i class="t-arw" aria-hidden="true">→</i>
@@ -222,7 +62,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     </section>
 
     <!-- ==================== 02 HOMELAB ==================== -->
-    <section class="group" id="homelab" style="--c:#0a5c52">
+    <section class="group" id="homelab" style="--c:#24555e">
       <div class="group-head">
         <span class="group-num">Раздел 02</span>
         <h2 class="group-title"><a href="homelab/index.html">Homelab</a></h2>
@@ -230,52 +70,52 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       </div>
       <p class="group-desc">Железо, сеть, сервисы. Как собрать домашний сервер и не утонуть в конфигах.</p>
       <div class="tiles">
-        <a class="tile" href="homelab/index.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/index.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Обзор раздела</span><span class="t-tag">старт</span></div>
           <div class="t-desc">с чего начать homelab</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/hardware.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/hardware.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Выбор сервера</span><span class="t-tag">железо</span></div>
           <div class="t-desc">mini-pc, б/у Xeon, ARM</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/disk-health.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/disk-health.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Хранилище</span><span class="t-tag">диски</span></div>
           <div class="t-desc">ZFS, RAID, бэкапы</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/network.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/network.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Сеть</span><span class="t-tag">lan</span></div>
           <div class="t-desc">роутер, VLAN, DNS</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/proxmox.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/proxmox.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Proxmox</span><span class="t-tag">виртуалки</span></div>
           <div class="t-desc">VM и LXC с нуля</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/docker.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/docker.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Docker</span><span class="t-tag">сервисы</span></div>
           <div class="t-desc">compose и стеки</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/nginx.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/nginx.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Nginx</span><span class="t-tag">веб</span></div>
           <div class="t-desc">reverse proxy, TLS</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/backup.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/backup.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Бэкапы</span><span class="t-tag">важно</span></div>
           <div class="t-desc">3-2-1, restic, borg</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/diagnostics.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/diagnostics.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">Мониторинг</span><span class="t-tag">набл.</span></div>
           <div class="t-desc">prometheus, grafana</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/vpn.html" style="--c:#0a5c52">
+        <a class="tile" href="homelab/vpn.html" style="--c:#24555e">
           <div class="t-head"><span class="t-name">VPN</span><span class="t-tag">сеть</span></div>
           <div class="t-desc">wireguard, tailscale</div>
           <i class="t-arw" aria-hidden="true">→</i>
@@ -285,7 +125,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     </section>
 
     <!-- ==================== 03 ЭЛЕКТРИКА ==================== -->
-    <section class="group" id="electric" style="--c:#7a2f6b">
+    <section class="group" id="electric" style="--c:#b13410">
       <div class="group-head">
         <span class="group-num">Раздел 03</span>
         <h2 class="group-title"><a href="electric/index.html">Электрика</a></h2>
@@ -293,37 +133,37 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       </div>
       <p class="group-desc">Безопасность, щиты, нормативы. Что можно делать самому, а что — только с электриком.</p>
       <div class="tiles">
-        <a class="tile" href="electric/index.html" style="--c:#7a2f6b">
+        <a class="tile" href="electric/index.html" style="--c:#b13410">
           <div class="t-head"><span class="t-name">Обзор раздела</span><span class="t-tag">старт</span></div>
           <div class="t-desc">с чего начать</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="electric/safety.html" style="--c:#7a2f6b">
+        <a class="tile" href="electric/safety.html" style="--c:#b13410">
           <div class="t-head"><span class="t-name">Безопасность</span><span class="t-tag">важно</span></div>
           <div class="t-desc">что нельзя делать никогда</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="electric/panels.html" style="--c:#7a2f6b">
+        <a class="tile" href="electric/panels.html" style="--c:#b13410">
           <div class="t-head"><span class="t-name">Щиты</span><span class="t-tag">сборка</span></div>
           <div class="t-desc">автоматы, УЗО, реле</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="electric/standards.html" style="--c:#7a2f6b">
+        <a class="tile" href="electric/standards.html" style="--c:#b13410">
           <div class="t-head"><span class="t-name">Нормативы</span><span class="t-tag">пуэ</span></div>
           <div class="t-desc">что требует закон</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="electric/wiring.html" style="--c:#7a2f6b">
+        <a class="tile" href="electric/wiring.html" style="--c:#b13410">
           <div class="t-head"><span class="t-name">Проводка</span><span class="t-tag">монтаж</span></div>
           <div class="t-desc">сечение, скрутки, клеммы</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="electric/safety.html" style="--c:#7a2f6b">
+        <a class="tile" href="electric/safety.html" style="--c:#b13410">
           <div class="t-head"><span class="t-name">Заземление</span><span class="t-tag">защита</span></div>
           <div class="t-desc">TN-S, TN-C-S, TT</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="articles/protivofaza.html" style="--c:#7a2f6b">
+        <a class="tile" href="articles/protivofaza.html" style="--c:#b13410">
           <div class="t-head"><span class="t-name">Противофаза</span><span class="t-tag">риск</span></div>
           <div class="t-desc">почему её стоит бояться</div>
           <i class="t-arw" aria-hidden="true">→</i>
@@ -332,7 +172,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     </section>
 
     <!-- ==================== 04 ОБУЧЕНИЕ ==================== -->
-    <section class="group" id="study" style="--c:#7d611b">
+    <section class="group" id="study" style="--c:#8a6a12">
       <div class="group-head">
         <span class="group-num">Раздел 04</span>
         <h2 class="group-title"><a href="study/index.html">Обучение</a></h2>
@@ -340,62 +180,62 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       </div>
       <p class="group-desc">Python, DevOps, шпаргалки. Материалы, которые можно открыть и сразу применить.</p>
       <div class="tiles">
-        <a class="tile" href="study/python-basics.html" style="--c:#7d611b">
+        <a class="tile" href="study/python-basics.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Python: синтаксис</span><span class="t-tag">старт</span></div>
           <div class="t-desc">переменные, типы, циклы</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/python-functions.html" style="--c:#7d611b">
+        <a class="tile" href="study/python-functions.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Python: функции</span><span class="t-tag">база</span></div>
           <div class="t-desc">def, аргументы, модули</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/python-files.html" style="--c:#7d611b">
+        <a class="tile" href="study/python-files.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Python: файлы</span><span class="t-tag">практ.</span></div>
           <div class="t-desc">open, pathlib, json</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/python-automation.html" style="--c:#7d611b">
+        <a class="tile" href="study/python-automation.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Python: скрипты</span><span class="t-tag">про</span></div>
           <div class="t-desc">argparse, логи, cron</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/devops-git.html" style="--c:#7d611b">
+        <a class="tile" href="study/devops-git.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Git</span><span class="t-tag">база</span></div>
           <div class="t-desc">ветки, коммиты, remote</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="homelab/docker.html" style="--c:#7d611b">
+        <a class="tile" href="homelab/docker.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Docker</span><span class="t-tag">база</span></div>
           <div class="t-desc">образы, контейнеры, compose</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/devops-ci.html" style="--c:#7d611b">
+        <a class="tile" href="study/devops-ci.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">CI/CD</span><span class="t-tag">авто</span></div>
           <div class="t-desc">GitHub Actions, деплой</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/devops-ansible.html" style="--c:#7d611b">
+        <a class="tile" href="study/devops-ansible.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Ansible</span><span class="t-tag">про</span></div>
           <div class="t-desc">playbook, роли, инвентарь</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/cheats-bash.html" style="--c:#7d611b">
+        <a class="tile" href="study/cheats-bash.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Шпаргалка: Bash</span><span class="t-tag">1 стр</span></div>
           <div class="t-desc">навигация, файлы, процессы</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/cheats-git.html" style="--c:#7d611b">
+        <a class="tile" href="study/cheats-git.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Шпаргалка: Git</span><span class="t-tag">1 стр</span></div>
           <div class="t-desc">все команды для работы</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/cheats-docker.html" style="--c:#7d611b">
+        <a class="tile" href="study/cheats-docker.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Шпаргалка: Docker</span><span class="t-tag">1 стр</span></div>
           <div class="t-desc">сборка, запуск, отладка</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="study/index.html" style="--c:#7d611b">
+        <a class="tile" href="study/index.html" style="--c:#8a6a12">
           <div class="t-head"><span class="t-name">Обзор раздела</span><span class="t-tag">старт</span></div>
           <div class="t-desc">все материалы обучения</div>
           <i class="t-arw" aria-hidden="true">→</i>
@@ -404,7 +244,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     </section>
 
     <!-- ==================== 05 ЗАМЕТКИ ==================== -->
-    <section class="group" id="articles" style="--c:#6b6659">
+    <section class="group" id="articles" style="--c:#55524a">
       <div class="group-head">
         <span class="group-num">Раздел 05</span>
         <h2 class="group-title"><a href="articles/index.html">Заметки</a></h2>
@@ -412,27 +252,27 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       </div>
       <p class="group-desc">Эссе, книги, досуг. То, что не влезло в технические разделы, но требует внимания.</p>
       <div class="tiles">
-        <a class="tile" href="articles/books.html" style="--c:#6b6659">
+        <a class="tile" href="articles/books.html" style="--c:#55524a">
           <div class="t-head"><span class="t-name">Книги</span><span class="t-tag">чтение</span></div>
           <div class="t-desc">про инфраструктуру и не только</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="articles/esp32.html" style="--c:#6b6659">
+        <a class="tile" href="articles/esp32.html" style="--c:#55524a">
           <div class="t-head"><span class="t-name">ESP32</span><span class="t-tag">железо</span></div>
           <div class="t-desc">первые шаги в автоматизации</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="articles/protivofaza.html" style="--c:#6b6659">
+        <a class="tile" href="articles/protivofaza.html" style="--c:#55524a">
           <div class="t-head"><span class="t-name">Противофаза</span><span class="t-tag">электрика</span></div>
           <div class="t-desc">почему её стоит бояться</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="articles/quest3.html" style="--c:#6b6659">
+        <a class="tile" href="articles/quest3.html" style="--c:#55524a">
           <div class="t-head"><span class="t-name">Quest 3</span><span class="t-tag">VR</span></div>
           <div class="t-desc">заметки о шлеме</div>
           <i class="t-arw" aria-hidden="true">→</i>
         </a>
-        <a class="tile" href="articles/index.html" style="--c:#6b6659">
+        <a class="tile" href="articles/index.html" style="--c:#55524a">
           <div class="t-head"><span class="t-name">Обзор раздела</span><span class="t-tag">старт</span></div>
           <div class="t-desc">все заметки</div>
           <i class="t-arw" aria-hidden="true">→</i>
